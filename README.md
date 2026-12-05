@@ -33,8 +33,7 @@ Toutes les méthodes utilisent une représentation par permutation : l’index r
 
 - **JSON** : format d’échange entre le navigateur et le serveur ;
 - **API REST Flask** : résolution individuelle, comparaison et liste des algorithmes ;
-- **Flask test client** : vérification des routes et des résultats ;
-- **PyCompile** : contrôle de la syntaxe Python.
+- **pytest** et le **client de test Flask** : vérification des routes, des solutions et des entrées invalides (`tests/`).
 
 ## Ce que l’on peut explorer
 
@@ -50,11 +49,18 @@ Toutes les méthodes utilisent une représentation par permutation : l’index r
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
-pip install flask
+pip install -r requirements.txt
 python3 app.py
 ```
 
 Ouvrir ensuite `http://127.0.0.1:5000`.
+
+## Lancer les tests
+
+```bash
+pip install -r requirements-dev.txt
+python3 -m pytest
+```
 
 ## Pourquoi ce projet est intéressant
 
@@ -66,4 +72,6 @@ Le projet rend visible un sujet souvent abstrait : les méthodes ne suivent pas 
 - `POST /api/solve` — lance une méthode (`algorithm`, `iterations`, `seed`) ;
 - `POST /api/compare` — compare plusieurs méthodes (`algorithms`, `iterations`, `seed`).
 
-La taille peut être fournie avec le champ `queens`. Les résultats indiquent également le nombre de tentatives nécessaires lorsqu’une méthode rencontre un minimum local.
+La taille peut être fournie avec le champ `queens`. Les résultats indiquent également le nombre de tentatives nécessaires lorsqu’une méthode rencontre un minimum local. Le champ `steps` contient au plus 400 configurations réparties sur toute la recherche, redémarrages compris (champ `attempt`).
+
+Une requête invalide (corps qui n’est pas un objet JSON, graine non entière, algorithme inconnu) renvoie un code `400` avec un champ `error`.
